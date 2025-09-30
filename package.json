@@ -1,5 +1,5 @@
 {
-  "name": "youtube-transcript-to-tweets",
+  "name": "youtube-transcript-to-bluesky",
   "description": "AI-powered YouTube transcript to Bluesky automation - transform videos into engaging social posts",
   "scripts": {
     "postinstall": "motia install",

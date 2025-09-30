@@ -2,6 +2,9 @@
 
 ## 🎯 What This Project Does
 
+1. **🎥 Fetches** YouTube video transcripts automatically
+2. **🧠 Analyzes** content with GPT-4 for viral potential
+3. **✨ Generates** multiple engaging post variations
 4. **🐦 Automatically posts** content to Bluesky every 5 minutes
 5. **📊 Provides** APIs to retrieve and manage generated content
    _YouTube Transcript to Bluesky Automation_ is an AI-powered content repurposing system that transforms educational and informative YouTube videos into engaging Bluesky posts. Perfect for content creators, educators, and businesses looking to maximize their video content reach.
@@ -27,48 +30,14 @@
 - **Podcasters**: Cross-promote video content on social media
 - **Anyone with valuable YouTube content** to share on Bluesky
 
-<p align="center">
-  <strong>🔥 AI-Powered Content Repurposing: Transform YouTube Videos into Viral Tweets 🔥</strong>
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/motia">
-    <img src="https://img.shields.io/npm/v/motia?style=flat&logo=npm&logoColor=white&color=CB3837&labelColor=000000" alt="npm version">
-  </a>
-  <a href="https://github.com/MotiaDev/motia">
-    <img src="https://img.shields.io/github/stars/MotiaDev/motia?style=flat&logo=github&logoColor=white&color=yellow&labelColor=000000" alt="GitHub stars">
-  </a>
-  <a href="https://twitter.com/motiadev" target="_blank">
-    <img src="https://img.shields.io/badge/Follow-@motiadev-1DA1F2?style=flat&logo=twitter&logoColor=white&labelColor=000000" alt="Twitter Follow">
-  </a>
-  <a href="https://discord.gg/EnfDRFYW" target="_blank">
-    <img src="https://img.shields.io/discord/1322278831184281721?style=flat&logo=discord&logoColor=white&color=5865F2&label=Discord&labelColor=000000" alt="Discord">
-  </a>
-</p>
-
-> **Automatically transform any YouTube video transcript into engaging Bluesky posts using AI.** This intelligent content repurposing tool fetches video transcripts, analyzes them with GPT-4, generates viral post variations, and posts them automatically to your Bluesky account every 5 minutes.
-
-## 🎯 What It Does
-
-This Motia application demonstrates the power of AI-native backend development by creating a seamless content amplification workflow:
-
-1. **📡 Fetches** the transcript of a specified YouTube video
-2. **🧠 Analyzes** content using GPT-4 for virality
-3. **✨ Generates** multiple tweet variations optimized for engagement
-4. **� Automatically posts** tweets to Twitter every 5 minutes
-5. **�📊 Provides** APIs to retrieve and manage generated content
-
 ## 🏗️ Architecture Overview
 
-![Architecture Overview](./assets/architecture.gif)
+Built with **4 composable Motia Steps**:
 
-Built with **5 composable Motia Steps**:
-
-- 🌐 **API Step**: Transcript fetching endpoint
-- ⚡ **Event Step**: AI processing trigger
-- 🤖 **AI Service**: OpenAI integration
-- 📤 **Retrieval API**: Content access endpoint
-- ⏰ **Cron Step**: Automated tweet posting every 5 minutes
+- 🌐 **API Step** (`api.step.js`): Transcript fetching endpoint
+- ⚡ **Event Step** (`event.step.js`): AI processing trigger with OpenAI integration
+- 📤 **Retrieval API** (`retrieve-tweets-api.step.js`): Content access endpoint
+- ⏰ **Cron Step** (`post-tweets-cron.step.js`): Automated posting to Bluesky every 5 minutes
 
 ## 🚀 Quick Start
 
@@ -87,8 +56,8 @@ Built with **5 composable Motia Steps**:
 
 ```bash
 # Clone the repository
-git clone https://github.com/motiadev/blog-to-tweet
-cd blog-to-tweet
+git clone https://github.com/andrisgauracs/youtube-transcript-to-tweets.git
+cd youtube-transcript-to-tweets
 
 # Install dependencies
 npm install
@@ -134,7 +103,7 @@ motia cloud deploy --environment production --version-name 1.2.3 --api-key your-
 
 **Endpoint:** `GET /get-transcript/:videoId`
 
-Fetches the transcript for a specified YouTube video and triggers AI processing to generate tweets.
+Fetches the transcript for a specified YouTube video and triggers AI processing to generate posts.
 
 **Parameters:**
 
@@ -151,7 +120,7 @@ Fetches the transcript for a specified YouTube video and triggers AI processing 
 **Behavior:**
 
 - Fetches the transcript for the specified YouTube video ID
-- Triggers AI processing pipeline to generate tweets
+- Triggers AI processing pipeline to generate posts
 
 **Example:**
 
@@ -159,11 +128,11 @@ Fetches the transcript for a specified YouTube video and triggers AI processing 
 curl -X GET http://localhost:3000/get-transcript/dQw4w9WgXcQ
 ```
 
-### 2. Retrieve Generated Tweets
+### 2. Retrieve Generated Posts
 
 **Endpoint:** `GET /retrieve-tweets/:traceId`
 
-Fetches AI-generated tweets for a specific processing trace.
+Fetches AI-generated posts for a specific processing trace.
 
 **Parameters:**
 
@@ -173,23 +142,7 @@ Fetches AI-generated tweets for a specific processing trace.
 
 ```json
 {
-  "message": [
-    {
-      "type": "classic",
-      "tweet": "🚀 Just discovered why 73% of developers are switching to event-driven architectures. The reason will surprise you... 🧵",
-      "reason": "Uses curiosity gap and statistics to create engagement, perfect for tech Twitter"
-    },
-    {
-      "type": "listicle",
-      "tweet": "3 signs your backend is ready for the AI revolution:\n\n✅ Event-driven design\n✅ Composable architecture  \n✅ Built-in observability\n\nMost teams have 0/3 👀",
-      "reason": "List format with checkmarks is highly shareable, creates FOMO"
-    },
-    {
-      "type": "quote",
-      "tweet": "\"The best backend frameworks don't just handle complexity—they make it disappear.\"",
-      "reason": "Quotable insight that developers will want to retweet and save"
-    }
-  ]
+  "message": "Posts retrieved successfully"
 }
 ```
 
@@ -199,87 +152,36 @@ Fetches AI-generated tweets for a specific processing trace.
 curl -X GET http://localhost:3000/retrieve-tweets/abc123-def456-ghi789
 ```
 
-## ⏰ Automated Tweet Posting
+## ⏰ Automated Post Publishing
 
-The application includes a **cron job that runs every 5 minutes** to automatically post generated tweets to your connected Twitter account.
+The application includes a **cron job that runs every 5 minutes** to automatically post generated content to your connected Bluesky account.
 
 ### How It Works
 
 - **Scheduled Execution**: Runs automatically every 5 minutes using cron scheduling
-- **Global Registry**: Maintains a registry of traces with pending tweets to post
-- **Duplicate Prevention**: Each tweet is posted only once, tracked by unique tweet IDs
-- **State Management**: Maintains a record of posted tweets to prevent reposting
-- **Rate Limiting**: Includes delays between tweets to respect Twitter's API limits
+- **Global Registry**: Maintains a registry of traces with pending posts to publish
+- **Duplicate Prevention**: Each post is published only once, tracked by unique post IDs
+- **State Management**: Maintains a record of posted content to prevent republishing
+- **Rate Limiting**: Includes delays between posts to respect Bluesky's API limits
 
 ### Setup Requirements
 
-1. **Twitter API v2 Credentials**: Configure your Twitter app credentials in `.env`
-2. **Write Permissions**: Ensure your Twitter app has tweet posting permissions
-3. **Keep App Running**: The cron job runs as part of your Motia application
+1. **Bluesky Account**: Ensure you have a Bluesky account with posting permissions
+2. **Keep App Running**: The cron job runs as part of your Motia application
 
 ### Safety Features
 
-- ✅ **No Duplicate Tweets**: Each tweet ID is tracked and never posted twice
+- ✅ **No Duplicate Posts**: Each post ID is tracked and never published twice
 - ✅ **Error Handling**: Failed posts are logged but don't stop the process
 - ✅ **Rate Limiting**: Built-in delays prevent hitting Twitter API limits
 - ✅ **Registry Management**: Automatically cleans up completed traces
-- ✅ **Retry Logic**: Failed tweets remain in queue for retry on next cron run
-
-### Troubleshooting Twitter API Errors
-
-**403 Forbidden Error:**
-
-- Check that your Twitter app has "Read and Write" permissions
-- Verify all API credentials are correct in `.env`
-- Ensure your Twitter developer account is approved for API v2
-
-**401 Unauthorized Error:**
-
-- Double-check your API keys and access tokens
-- Make sure tokens are for the correct Twitter app
-
-**429 Rate Limited Error:**
-
-- The app automatically handles rate limits with delays
-- If persistent, check Twitter's rate limit documentation
-
-**Failed tweets will automatically retry** on the next 5-minute cron cycle.
-
-## 🧠 AI Processing Pipeline
-
-### Content Analysis
-
-The AI processing step uses a sophisticated prompt that:
-
-- **Extracts** key themes and technical concepts
-- **Identifies** viral hooks and engagement patterns
-- **Generates** multiple tweet formats:
-  - **Classic**: Hook + Insight + Callback
-  - **Listicle**: Numbered or emoji-based lists
-  - **Quote**: Standalone punchy insights
-
-### Tweet Generation Strategy
-
-```javascript
-// Example of AI prompt engineering for viral content
-const prompt = `
-You are a viral content strategist for developer communities on X.
-
-Transform this YouTube transcript into 3-5 viral tweets that:
-1. Use proven engagement patterns (curiosity gaps, lists, quotes)
-2. Include specific technical details that establish credibility  
-3. Appeal to developers, engineers, and tech influencers
-4. Stay within 280 characters while maximizing shareability
-
-Output format: JSON array with type, tweet, and viral reasoning...
-`;
-```
+- ✅ **Retry Logic**: Failed posts remain in queue for retry on next cron run
 
 ## 📊 Observability & Monitoring
 
 ### Built-in Tracing
 
-Every user has their tweets bound with a unique `traceId` that follows data through the entire pipeline.
+Every user has their posts bound with a unique `traceId` that follows data through the entire pipeline.
 
 ### State Management
 
@@ -292,11 +194,11 @@ Application state is automatically managed across Steps:
 
 ```javascript
 // Persistent state across the pipeline
-await state.set(traceId, 'tweets', generatedTweets);
+await state.set(traceId, 'posts', generatedPosts);
 ````
 
 // Retrieve state in any Step
-const tweets = await state.get(traceId, 'tweets');
+const posts = await state.get(traceId, 'posts');
 
 ````
 
