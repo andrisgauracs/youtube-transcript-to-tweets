@@ -5,7 +5,7 @@ export const config = {
   type: "cron",
   name: "post-tweets-cron",
   description: "Posts generated tweets to Bluesky every 5 minutes",
-  cron: "*/1 * * * *", // Every 5 minutes
+  cron: "*/1 * * * *", // Every minute
   emits: [],
   flows: ["content-pipeline"],
 };
